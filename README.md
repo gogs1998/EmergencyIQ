@@ -10,13 +10,23 @@ practices are required to be prepared for.
 
 ## Status
 
-**Specification, pre-implementation.** This repository contains the product
-brief, an implementable spec, architecture notes, and an empty content tree.
-No application stack has been chosen and no app code has been written.
+**Engine and app shell, no approved clinical content.** Live emergency start
+is refused until a module is reviewed. Training can open stubs in this
+development build only.
 
 The emergency module list follows the SDCEP Practice Support Manual index
 [Medical emergencies in dental practice](https://www.psm.sdcep.org.uk/topics/medical-emergencies-and-life-support/medical-emergencies-in-dental-practice/).
 That page names the emergencies; it does not contain the algorithms.
+
+```
+npm install
+npm test
+npm run pack:content
+cd app && npx expo start
+```
+
+`npm run gate:release` is supposed to fail today. Do not “fix” that by
+approving content.
 
 Start here:
 
@@ -30,7 +40,9 @@ Start here:
 | [`docs/CLINICAL-SOURCES.md`](docs/CLINICAL-SOURCES.md) | Where guidance comes from, and the rules for using it |
 | [`docs/REGULATORY.md`](docs/REGULATORY.md) | Open regulatory and governance questions |
 | [`docs/HAZARD-LOG.md`](docs/HAZARD-LOG.md) | Starter clinical-safety log |
-| [`content/`](content/) | Empty, unreviewed module stubs |
+| [`content/`](content/) | Unreviewed module stubs |
+| [`engine/`](engine/) | Deterministic step-graph engine |
+| [`app/`](app/) | Expo phone/tablet shell |
 | [`AGENTS.md`](AGENTS.md) | Working rules for AI coding agents — read before writing code |
 
 Decisions:
@@ -38,7 +50,7 @@ Decisions:
 | Document | What it is |
 | --- | --- |
 | [`docs/decisions/0001-content-as-data.md`](docs/decisions/0001-content-as-data.md) | Accepted — clinical content is data, not code |
-| [`docs/decisions/0002-stack-options.md`](docs/decisions/0002-stack-options.md) | Unchosen — native vs cross-platform; PWA rejected for the emergency path |
+| [`docs/decisions/0002-stack-options.md`](docs/decisions/0002-stack-options.md) | Accepted — TypeScript engine + Expo UI |
 
 ## The one rule that matters
 

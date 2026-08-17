@@ -9,10 +9,9 @@ EmergencyIQ is a voice-guided medical emergency assistant for dental practices i
 Scotland. Read [`docs/BRIEF.md`](docs/BRIEF.md) first — it defines the product,
 the users, and the constraints.
 
-The repository currently holds a **specification and an empty content tree**.
-No stack has been chosen and no application code has been written. Choosing a
-stack is legitimate work; doing it silently is not — record the decision and
-the reasoning in `docs/decisions/` when you make it. See
+The repository holds a specification, an unreviewed content tree, a TypeScript
+engine, and an Expo app shell. Further stack changes must be recorded in
+`docs/decisions/`. See
 [`docs/decisions/0002-stack-options.md`](docs/decisions/0002-stack-options.md).
 
 ## Hard rules

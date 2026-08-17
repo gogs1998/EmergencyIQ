@@ -22,6 +22,9 @@ The SDCEP Practice Support Manual page
 is the **index** that named these modules. It is not the document to
 transcribe algorithms from. See [`docs/CLINICAL-SOURCES.md`](../docs/CLINICAL-SOURCES.md).
 
+The phone app loads a generated JSON pack (`npm run pack:content` writes
+`app/assets/pack.json`). Edit the YAML here, not that JSON file.
+
 ## Layout
 
 | Path | What |

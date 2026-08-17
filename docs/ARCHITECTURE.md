@@ -1,7 +1,7 @@
 # Architecture
 
-_Status: draft. No stack has been chosen. This describes the shape any
-implementation must have._
+_Status: draft. Stack: TypeScript engine + Expo UI. See
+[`decisions/0002-stack-options.md`](decisions/0002-stack-options.md)._
 
 Related: [`decisions/0001-content-as-data.md`](decisions/0001-content-as-data.md),
 [`decisions/0002-stack-options.md`](decisions/0002-stack-options.md),
@@ -131,8 +131,9 @@ Measure this; treat regressions as bugs.
 
 ## 10. What is not decided
 
-- Language / framework. See
-  [`decisions/0002-stack-options.md`](decisions/0002-stack-options.md).
 - How bundled audio is produced (studio, or offline pre-synthesis in CI).
 - Exact on-disk format of the event log (SQLite vs append-only JSON), so long
   as it stays local and exportable.
+- Whether Expo can keep timers alive across a 999 call. Device-test that
+  before calling the stack settled. See
+  [`decisions/0002-stack-options.md`](decisions/0002-stack-options.md).

@@ -1,58 +1,61 @@
-# 0002 — Application stack (options only)
+# 0002 — Application stack
 
-- Status: proposed / unchosen
+- Status: accepted
 - Date: 2026-08-17
-- Deciders: none yet
+- Deciders: implementing agent, authorised by “start building”
 
 ## Context
 
-The brief leaves platform technology open ([`BRIEF.md`](../BRIEF.md) §11
+The brief left platform technology open ([`BRIEF.md`](../BRIEF.md) §11
 question 2). Offline audio, background timers and speech quality push
-toward native. Team size and budget push the other way.
-
-This file records the options so a stack is not chosen silently. It does
-not pick one. No application scaffold is added in this commit.
-
-## Requirements that any stack must meet
-
-- Phone and tablet layouts
-- Fully offline emergency path after install
-- Open-mic recognition without a wake word, plus barge-in
-- Bundled audio and a local metronome
-- Timers that survive a phone call on the same device
-- Keep-awake and maximum brightness
-- Cold start to first instruction under three seconds
-- Boring, well-supported technology with a long expected life
-
-## Options
-
-### A. Native (Swift + Kotlin)
-
-Strengths: best access to platform speech, audio session, call-interruption
-APIs, and background execution. Weaknesses: two codebases, two test
-surfaces, higher cost for a small team.
-
-### B. Cross-platform (Flutter or React Native) with platform speech/audio
-
-Strengths: one UI codebase; both ecosystems are mature. Weaknesses: speech,
-audio session and “survive a phone call” behaviour still need native
-modules; quality is only as good as those bridges; startup cost must be
-measured, not assumed.
-
-Flutter vs React Native is a second-order choice and is also unchosen.
-
-### C. Network-dependent PWA
-
-Rejected for the emergency path. Practice wifi drops, basements have no
-signal, and background timers / reliable speaker-lock / offline speech are
-weak or absent. A PWA may exist later for documentation; it must not be
-the emergency runtime.
+toward native. Team size and budget push the other way. The engine must be
+testable without a UI — sequencing and timer bugs are clinical bugs.
 
 ## Decision
 
-None. Native vs Flutter/RN remains open. A PWA is rejected as the
-emergency runtime.
+**TypeScript engine + Expo (React Native) UI.**
 
-When a decision is made, replace this status with `accepted` and name who
-decided, what was chosen, and why — including a measured or estimated
-cold-start figure.
+- `engine/` is a pure TypeScript package. It loads the content pack, gates
+  live start, walks the step graph, counts timers, and writes the event log.
+  Tests run in Node (Vitest). No React import.
+- `app/` is an Expo managed app. It renders the engine state with large
+  targets and a screen that mirrors every spoken line. Touch duplicates the
+  voice command vocabulary. Speech recognition and bundled prompt audio are
+  not in this first slice.
+
+## Why
+
+- The safety-critical part is the engine. It must be small, deterministic,
+  and tested without a device.
+- One UI codebase covers phone and tablet.
+- Expo is boring, widely supported, and does not put a network in the
+  emergency path if we do not add one.
+- Node and npm are what this repository can run today. Flutter’s SDK is not
+  in the environment; adding it would not change the engine design.
+
+## Rejected
+
+- **Native Swift + Kotlin now.** Best speech and call-interruption APIs, but
+  two codebases before the engine exists. Revisit if Expo cannot keep timers
+  alive across a 999 call or cannot lock the speaker.
+- **Flutter.** Viable cross-platform alternative. Not chosen because the
+  engine is easier to test in Node today and Flutter vs RN was second-order.
+- **Network-dependent PWA as the emergency runtime.** Already rejected.
+  Expo web must not be treated as the emergency product.
+
+## Open
+
+- Cold tap → first spoken instruction is **unmeasured**. Measure on a
+  mid-range Android phone before calling this stack settled. Treat a miss
+  of the three-second budget as a bug.
+- Survive-a-phone-call timers and speaker-lock need a device test. If Expo
+  fails that test, move those two concerns to native modules or revisit
+  option A — do not paper over it.
+- Voice in/out (open mic, barge-in, bundled audio) is a later slice. It
+  will need platform audio session APIs.
+
+## Consequences
+
+- Application code lives in `engine/` and `app/`. Clinical text does not.
+- `npm test` at the repo root runs the engine tests. That is the gate for
+  sequencing, timers, and the live-start refusal.

@@ -1,7 +1,8 @@
 # EmergencyIQ — Product specification
 
-_Status: draft specification, pre-implementation. This document is not
-clinical guidance and contains no clinical instructions._
+_Status: draft specification. Engine and app shell exist; clinical content
+does not. This document is not clinical guidance and contains no clinical
+instructions._
 
 Read [`BRIEF.md`](BRIEF.md) first. This spec turns that brief into something
 an implementer can build against. Clinical algorithms, doses, intervals and
