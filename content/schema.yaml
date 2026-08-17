@@ -1,0 +1,125 @@
+# EmergencyIQ content schema
+# This file describes structure only. It contains no clinical content.
+# Release builds must reject any module with review.status != approved
+# or any field whose value is TODO(clinical).
+
+schema_version: 1
+
+module:
+  required:
+    - id
+    - title
+    - scope
+    - index
+    - source
+    - transcribed
+    - review
+    - triggers
+    - confirm
+    - steps
+    - timers
+    - handover
+  properties:
+    id:
+      type: string
+    title:
+      type: string
+    scope:
+      enum: [in-scope, reviewer-decision]
+    index:
+      description: SDCEP PSM page that listed this emergency. Not a transcription source.
+      properties:
+        organisation:
+          type: string
+        document:
+          type: string
+        url:
+          type: string
+        note:
+          type: string
+    source:
+      description: Document actually opened and transcribed from. Empty until then.
+      properties:
+        organisation:
+          type: string
+        document:
+          type: string
+        edition:
+          type: string
+        published:
+          type: string
+        url:
+          type: string
+        fetched:
+          type: string
+    transcribed:
+      properties:
+        by:
+          type: string
+        on:
+          type: string
+    review:
+      properties:
+        clinician:
+          type: string
+        on:
+          type: string
+        status:
+          enum: [unreviewed, approved, rejected]
+    triggers:
+      type: list
+      items:
+        type: string
+    confirm:
+      type: list
+    steps:
+      type: list
+    timers:
+      type: list
+    handover:
+      type: map
+
+step_node:
+  required:
+    - id
+    - type
+    - spoken
+    - display
+  properties:
+    type:
+      enum: [confirm, action, timer, handover, end]
+    spoken:
+      type: string
+    display:
+      type: string
+    next:
+      properties:
+        done:
+          type: string
+        no:
+          type: string
+        timeout:
+          type: string
+    timer:
+      type: string
+
+timer:
+  required:
+    - id
+    - duration
+    - on_expiry
+  properties:
+    duration:
+      type: string
+      description: Must be transcribed. Engine has no default.
+
+handover:
+  required:
+    - spoken
+    - display
+    - fields
+  properties:
+    fields:
+      type: list
+      items:
+        enum: [event_times, actions_taken, practice_access_notes]

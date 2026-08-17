@@ -1,0 +1,47 @@
+id: cardiac-angina-mi
+title: Cardiac emergencies — angina / suspected myocardial infarction
+scope: in-scope
+index:
+  organisation: Scottish Dental Clinical Effectiveness Programme
+  document: Medical emergencies in dental practice (Practice Support Manual)
+  url: https://www.psm.sdcep.org.uk/topics/medical-emergencies-and-life-support/medical-emergencies-in-dental-practice/
+  note: Index only. Falls under cardiac emergencies on that page. Not a transcription source.
+source:
+  organisation: ""
+  document: ""
+  edition: ""
+  published: ""
+  url: ""
+  fetched: ""
+transcribed:
+  by: ""
+  on: ""
+review:
+  clinician: TODO(clinical)
+  on: TODO(clinical)
+  status: unreviewed
+triggers:
+  - TODO(clinical)
+confirm:
+  - id: confirm
+    type: confirm
+    spoken: TODO(clinical)
+    display: TODO(clinical)
+    next:
+      done: TODO(clinical)
+      no: TODO(clinical)
+steps:
+  - id: start
+    type: action
+    spoken: TODO(clinical)
+    display: TODO(clinical)
+    next:
+      done: TODO(clinical)
+timers: []
+handover:
+  spoken: TODO(clinical)
+  display: TODO(clinical)
+  fields:
+    - event_times
+    - actions_taken
+    - practice_access_notes

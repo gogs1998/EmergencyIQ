@@ -1,0 +1,23 @@
+{
+  "name": "emergencyiq",
+  "private": true,
+  "description": "Voice-guided medical emergency assistant for Scottish dental practice — engine and app shell. No clinical content in code.",
+  "workspaces": [
+    "engine",
+    "app",
+    "preview"
+  ],
+  "scripts": {
+    "test": "npm test -w engine",
+    "pack:content": "node scripts/pack-content.mjs",
+    "preview": "npm run pack:content && npm run start -w preview",
+    "gate:content": "npm run gate:content -w engine",
+    "gate:release": "npm run gate:release -w engine"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

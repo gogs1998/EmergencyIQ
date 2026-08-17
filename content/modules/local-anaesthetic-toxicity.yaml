@@ -1,0 +1,47 @@
+id: local-anaesthetic-toxicity
+title: Local anaesthetic toxicity
+scope: reviewer-decision
+index:
+  organisation: ""
+  document: ""
+  url: ""
+  note: Not listed on the SDCEP PSM medical-emergencies-in-dental-practice page. Present in docs/BRIEF.md only. Do not treat as in-scope unless a clinical reviewer decides it is.
+source:
+  organisation: ""
+  document: ""
+  edition: ""
+  published: ""
+  url: ""
+  fetched: ""
+transcribed:
+  by: ""
+  on: ""
+review:
+  clinician: TODO(clinical)
+  on: TODO(clinical)
+  status: unreviewed
+triggers:
+  - TODO(clinical)
+confirm:
+  - id: confirm
+    type: confirm
+    spoken: TODO(clinical)
+    display: TODO(clinical)
+    next:
+      done: TODO(clinical)
+      no: TODO(clinical)
+steps:
+  - id: start
+    type: action
+    spoken: TODO(clinical)
+    display: TODO(clinical)
+    next:
+      done: TODO(clinical)
+timers: []
+handover:
+  spoken: TODO(clinical)
+  display: TODO(clinical)
+  fields:
+    - event_times
+    - actions_taken
+    - practice_access_notes

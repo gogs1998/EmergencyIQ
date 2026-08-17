@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "EmergencyIQ",
+    "slug": "emergencyiq",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "backgroundColor": "#0b1220"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "scot.emergencyiq.app"
+    },
+    "android": {
+      "package": "scot.emergencyiq.app"
+    },
+    "plugins": [
+      "expo-keep-awake"
+    ],
+    "extra": {
+      "releaseBuild": false
+    }
+  }
+}
