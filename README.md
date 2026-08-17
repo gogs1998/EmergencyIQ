@@ -21,9 +21,12 @@ That page names the emergencies; it does not contain the algorithms.
 ```
 npm install
 npm test
-npm run pack:content
-cd app && npx expo start
+npm run preview
 ```
+
+`npm run preview` opens the same screens in a browser at http://localhost:5173
+for development. That preview is **not** the emergency runtime. The phone
+target is still `cd app && npx expo start`.
 
 `npm run gate:release` is supposed to fail today. Do not “fix” that by
 approving content.

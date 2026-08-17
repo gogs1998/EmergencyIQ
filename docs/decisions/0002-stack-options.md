@@ -41,7 +41,9 @@ testable without a UI — sequencing and timer bugs are clinical bugs.
 - **Flutter.** Viable cross-platform alternative. Not chosen because the
   engine is easier to test in Node today and Flutter vs RN was second-order.
 - **Network-dependent PWA as the emergency runtime.** Already rejected.
-  Expo web must not be treated as the emergency product.
+  Expo web must not be treated as the emergency product. `npm run preview`
+  is a Vite + react-native-web desktop preview of the same screens so the
+  UI can be opened without a device. It is not the emergency runtime.
 
 ## Open
 
