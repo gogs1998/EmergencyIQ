@@ -41,6 +41,64 @@ Where sources differ, the more specific and more local one generally governs for
 this audience — but a difference between sources is a question for the clinical
 reviewer, not something to resolve in code.
 
+## Scotland index
+
+For this product the SDCEP Practice Support Manual topic **Medical Emergencies
+and Life Support** is the Scotland-specific index. It names the emergencies and
+points at the documents to transcribe. It is not itself a source of algorithm
+text.
+
+Start at:
+
+- [Medical emergencies in dental practice](https://www.psm.sdcep.org.uk/topics/medical-emergencies-and-life-support/medical-emergencies-in-dental-practice/)
+
+That page (read 2026-08-17) lists the BNF dental-practice emergencies — adrenal
+insufficiency, anaphylaxis, asthma, cardiac emergencies, epileptic seizures,
+hypoglycaemia, syncope — and names aspiration, choking and stroke as additional
+events via SDCEP Drug Prescribing. It sends transcribers to the BNF, SDCEP Drug
+Prescribing, RCUK *Quality Standards: Primary dental care*, and the Scottish
+Government 2024 kit document.
+
+Sibling pages on the same topic cover training, drugs, equipment, general
+preparation, domiciliary care, and oxygen storage/transport. Between-emergency
+product features (weekly kit log, named owner, 999 directions, handover note,
+significant event analysis) map to
+[General requirements to prepare for medical emergencies](https://www.psm.sdcep.org.uk/topics/medical-emergencies-and-life-support/general-requirements-to-prepare-for-medical-emergencies/).
+
+## Verified catalogue (pages actually read)
+
+Only documents opened for this specification are listed here. Titles, dates and
+URLs only — no algorithm text. A later transcription must re-open the current
+edition from the publisher before filling any clinical field.
+
+| Document | Publisher | What was read | URL |
+| --- | --- | --- | --- |
+| Medical Emergencies and Life Support (topic hub) | SDCEP / NES Practice Support Manual | Hub page, 2026-08-17 | https://www.psm.sdcep.org.uk/topics/medical-emergencies-and-life-support/ |
+| Medical emergencies in dental practice | SDCEP / NES Practice Support Manual | Index page, 2026-08-17 | https://www.psm.sdcep.org.uk/topics/medical-emergencies-and-life-support/medical-emergencies-in-dental-practice/ |
+| General requirements to prepare for medical emergencies | SDCEP / NES Practice Support Manual | Page, 2026-08-17 | https://www.psm.sdcep.org.uk/topics/medical-emergencies-and-life-support/general-requirements-to-prepare-for-medical-emergencies/ |
+| Medical Emergencies topic updated | SDCEP / NES Practice Support Manual | News page, 2026-08-17 | https://www.psm.sdcep.org.uk/news/medical-emergencies-topic-updated/ |
+| Drug Prescribing For Dentistry (landing page) | SDCEP | Landing page, 2026-08-17. Live guidance is the website, not the old booklet or app. | https://sdcep.org.uk/published-guidance/drug-prescribing/ |
+| Quality Standards: Primary dental care | Resuscitation Council UK | Page. Published November 2013; last updated May 2020. Read 2026-08-17. | https://www.resus.org.uk/library/quality-standards-cpr/primary-dental-care |
+| 2025 Resuscitation Guidelines (hub) | Resuscitation Council UK | Hub page, 2026-08-17 | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines |
+| Medical emergencies | General Dental Council | Page, 2026-08-17 | https://www.gdc-uk.org/standards-guidance/standards-and-guidance/gdc-guidance-for-dental-professionals/medical-emergencies |
+
+## Named by those pages — fetch before transcribing
+
+These documents are pointed at by pages above. They have **not** been fully
+read for this specification. Do not treat the rows below as signed sources.
+Open them from the publisher, record edition and date, then transcribe.
+
+- Scottish Government, *Emergency drugs and equipment in primary dental care* (2024) — kit list
+- BNF *Prescribing in Dental Practice* / *Medical Emergencies in Dental Practice*
+- SDCEP Dental Prescribing website content (live algorithms and doses)
+- RCUK adult and paediatric basic life support guideline pages (2025 hub links to them)
+- RCUK *Emergency treatment of anaphylaxis: Guidelines for healthcare providers*
+- Remaining PSM siblings: medical emergency drugs; medical emergency equipment; training; domiciliary; oxygen storage; oxygen transport
+
+Source conflicts (for example RCUK Quality Standards last updated May 2020
+versus RCUK 2025 guidelines) are for a named clinical reviewer. See
+[`REGULATORY.md`](REGULATORY.md) §5.
+
 ## How content is stored
 
 Clinical content lives in structured, versioned content files, separate from
@@ -54,8 +112,9 @@ Every content item carries, at minimum:
 - the reviewing clinician and the date of review
 - a stable identifier so it can be cross-referenced from the event log
 
-Illustrative shape only — the real schema is a design decision, and the values
-below are placeholders, **not** clinical content:
+The schema is specified in [`CONTENT-SCHEMA.md`](CONTENT-SCHEMA.md) and
+[`content/schema.yaml`](../content/schema.yaml). Illustrative shape — values
+are placeholders, **not** clinical content:
 
 ```yaml
 id: anaphylaxis.adult.adrenaline.first-dose
