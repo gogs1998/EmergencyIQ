@@ -1,0 +1,22 @@
+---
+description: Core safety rules for EmergencyIQ
+alwaysApply: true
+---
+
+EmergencyIQ is a voice-guided medical emergency assistant for dental practices in
+Scotland. Read `docs/BRIEF.md` for the product, `AGENTS.md` for the full working
+rules, and `docs/CLINICAL-SOURCES.md` before touching anything clinical.
+
+Non-negotiable:
+
+- Never write clinical content (doses, concentrations, routes, algorithm steps,
+  intervals, thresholds) from your own knowledge — not even as a placeholder.
+  Leave `TODO(clinical)` and stop.
+- Never cite a source, edition or URL you have not actually read.
+- Clinical content lives in reviewable content files with source and clinician
+  sign-off metadata, never inline in code.
+- Nothing in the emergency path may depend on the network. The app works fully
+  offline.
+- No patient-identifiable data in v1.
+- Raise clinical or regulatory ambiguity for a human to decide; do not resolve it
+  in code.
