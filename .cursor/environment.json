@@ -1,0 +1,17 @@
+{
+  "name": "EmergencyIQ",
+  "install": "if [ -f package.json ]; then npm install; else echo 'No package.json on this branch yet (brief-only); nothing to install.'; fi",
+  "terminals": [
+    {
+      "name": "preview",
+      "command": "if [ -f package.json ]; then npm run preview; else echo 'App implementation is not present on this branch (see the spec/implementation PR); the desktop preview is unavailable here.'; sleep infinity; fi",
+      "description": "Vite + react-native-web desktop preview of the app screens on http://localhost:5173 (npm run preview). This is a development mirror of the screens, not the offline emergency runtime."
+    }
+  ],
+  "ports": [
+    {
+      "name": "preview",
+      "port": 5173
+    }
+  ]
+}
